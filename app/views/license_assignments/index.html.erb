@@ -1,0 +1,48 @@
+<div class="license-assignment-page" data-controller="license-assignments">
+  <h2 class="account-heading">Account: <%= @account.name %></h2>
+  <% if flash[:alert] %><div class="alert-bar"><%= flash[:alert] %></div><% end %>
+  <% if flash[:notice] %><div class="notice-bar"><%= flash[:notice] %></div><% end %>
+  <div class="alert-bar" data-license-assignments-target="validation" style="display:none"></div>
+
+  <div class="assignment-grid">
+    <div class="list-column">
+      <h3 class="list-title">Product Licenses</h3>
+      <ul class="product-list" data-license-assignments-target="products">
+        <% @products.each do |p| %>
+          <% subscription = @account.subscriptions.find_by(product: p) %>
+          <% used = @account.license_assignments.where(product: p).count %>
+          <li class="product-item" tabindex="0" data-product-id="<%= p.id %>" data-total="<%= subscription&.number_of_licenses || 0 %>" data-used="<%= used %>">
+            <span class="name"><%= p.name %></span>
+            <span class="count"><%= used %>/<%= subscription&.number_of_licenses || 0 %></span>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+    <div class="button-column">
+      <button class="action-btn" data-action="license-assignments#assign" disabled data-license-assignments-target="assignBtn">Assign</button>
+      <button class="action-btn" data-action="license-assignments#unassign" disabled data-license-assignments-target="unassignBtn">Unassign</button>
+    </div>
+    <div class="list-column">
+      <h3 class="list-title">Users</h3>
+      <ul class="user-list" data-license-assignments-target="users">
+        <% @users.each do |u| %>
+          <li class="user-item" tabindex="0" data-user-id="<%= u.id %>"><%= u.name %></li>
+        <% end %>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<h3>Existing Assignments</h3>
+<table class="existing-assignments">
+  <thead><tr><th>User</th><th>Product</th><th>Actions</th></tr></thead>
+  <tbody>
+    <% @license_assignments.each do |la| %>
+      <tr>
+        <td><%= la.user.name %></td>
+        <td><%= la.product.name %></td>
+        <td><%= button_to "Remove", account_license_assignment_path(@account, la), method: :delete, class: "small-btn" %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

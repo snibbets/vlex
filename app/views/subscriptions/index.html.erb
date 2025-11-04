@@ -1,0 +1,17 @@
+<h1>Subscriptions for <%= @account.name %></h1>
+<p><%= link_to "Add Subscription", new_account_subscription_path(@account) %></p>
+<table>
+<thead><tr><th>Product</th><th>Licenses</th><th>Used</th><th>Available</th></tr></thead>
+<tbody>
+<% @subscriptions.each do |s| %>
+  <% used = @account.license_assignments.where(product: s.product).count %>
+  <tr>
+    <td><%= s.product.name %></td>
+    <td><%= s.number_of_licenses %></td>
+    <td><%= used %></td>
+    <td><%= s.number_of_licenses - used %></td>
+  </tr>
+<% end %>
+</tbody>
+</table>
+

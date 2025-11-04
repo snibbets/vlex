@@ -1,0 +1,24 @@
+<h1>New Subscription for <%= @account.name %></h1>
+<% if flash[:alert] %><p style="color:red"><%= flash[:alert] %></p><% end %>
+<%= form_with model: [@account, @subscription] do |f| %>
+  <div>
+    <%= f.label :product_id, "Product" %><br>
+    <%= f.collection_select :product_id, @products, :id, :name %>
+  </div>
+  <div>
+    <%= f.label :number_of_licenses %><br>
+    <%= f.number_field :number_of_licenses %>
+  </div>
+  <div>
+    <%= f.label :issued_at %><br>
+    <%= f.datetime_local_field :issued_at %>
+  </div>
+  <div>
+    <%= f.label :expires_at %><br>
+    <%= f.datetime_local_field :expires_at %>
+  </div>
+  <div>
+    <%= f.submit "Create" %>
+  </div>
+<% end %>
+

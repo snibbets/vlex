@@ -1,0 +1,19 @@
+<h1>Account: <%= @account.name %></h1>
+<p>
+  <%= link_to "Users", account_users_path(@account) %> |
+  <%= link_to "Subscriptions", account_subscriptions_path(@account) %> |
+  <%= link_to "Licenses", account_license_assignments_path(@account) %>
+</p>
+<h2>Users</h2>
+<ul>
+  <% @users.each do |u| %>
+    <li><%= u.name %> (<%= u.email %>)</li>
+  <% end %>
+</ul>
+<h2>Subscriptions</h2>
+<ul>
+  <% @subscriptions.each do |s| %>
+    <li><%= s.product.name %>: <%= s.number_of_licenses %> licenses (Used: <%= @account.license_assignments.where(product: s.product).count %>)</li>
+  <% end %>
+</ul>
+

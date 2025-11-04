@@ -1,0 +1,11 @@
+<h1>Users for <%= @account.name %></h1>
+<p><%= link_to "Add User", new_account_user_path(@account) %></p>
+<table>
+<thead><tr><th>Name</th><th>Email</th></tr></thead>
+<tbody>
+<% @users.each do |u| %>
+  <tr><td><%= u.name %></td><td><%= u.email %></td></tr>
+<% end %>
+</tbody>
+</table>
+

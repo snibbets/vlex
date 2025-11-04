@@ -1,0 +1,32 @@
+/*
+ * This is a manifest file that'll be compiled into application.css.
+ *
+ * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
+ * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
+ * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
+ * depending on specificity.
+ *
+ * Consider organizing styles into separate files for maintainability.
+ */
+
+.license-assignment-page { font-family: system-ui, sans-serif; }
+.account-heading { margin: 0 0 0.75rem; font-size: 1.2rem; font-weight: 600; }
+.alert-bar { background:#f9d7d7; color:#7a1f1f; padding:0.6rem 0.9rem; border:1px solid #e7b0b0; border-radius:4px; margin-bottom:0.8rem; font-size:0.85rem; }
+.notice-bar { background:#e0f5e9; color:#1e6533; padding:0.6rem 0.9rem; border:1px solid #b6e2c6; border-radius:4px; margin-bottom:0.8rem; font-size:0.85rem; }
+.assignment-grid { display:flex; gap:1.5rem; align-items:stretch; }
+.list-column { flex:1; display:flex; flex-direction:column; }
+.list-title { margin:0 0 0.4rem; font-size:0.9rem; font-weight:600; }
+.product-list, .user-list { list-style:none; margin:0; padding:0; border:1px solid #bbb; border-radius:4px; min-height:300px; height:300px; overflow-y:auto; }
+.product-item, .user-item { display:flex; justify-content:space-between; padding:0.45rem 0.6rem; cursor:pointer; font-size:0.85rem; }
+.product-item:nth-child(odd), .user-item:nth-child(odd) { background:#fafafa; }
+.product-item.selected, .user-item.selected { background:#dbe8ff; outline:2px solid #5a8dee; }
+.product-item:focus, .user-item:focus { outline:2px solid #5a8dee; }
+.product-item .count { color:#555; font-variant-numeric:tabular-nums; }
+.button-column { display:flex; flex-direction:column; justify-content:center; gap:0.75rem; }
+.action-btn { min-width:110px; padding:0.6rem 1rem; border:1px solid #888; background:#eee; cursor:pointer; border-radius:4px; font-size:0.85rem; font-weight:500; }
+.action-btn:hover:not([disabled]) { background:#e1e1e1; }
+.action-btn[disabled] { opacity:0.5; cursor:not-allowed; }
+.small-btn { padding:0.3rem 0.6rem; font-size:0.7rem; }
+.existing-assignments { margin-top:1.5rem; width:100%; border-collapse:collapse; font-size:0.75rem; }
+.existing-assignments th, .existing-assignments td { border:1px solid #ddd; padding:0.35rem 0.5rem; }
+.existing-assignments th { background:#f5f5f5; text-align:left; }
