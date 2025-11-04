@@ -1,6 +1,8 @@
 <h1>Subscriptions for <%= @account.name %></h1>
-<p><%= link_to "Add Subscription", new_account_subscription_path(@account) %></p>
-<table>
+<% if flash[:alert] %><div class="alert-bar"><%= flash[:alert] %></div><% end %>
+<% if flash[:notice] %><div class="notice-bar"><%= flash[:notice] %></div><% end %>
+<p><%= link_to "Add Subscription", new_account_subscription_path(@account), class: "btn" %></p>
+<table class="table">
 <thead><tr><th>Product</th><th>Licenses</th><th>Used</th><th>Available</th></tr></thead>
 <tbody>
 <% @subscriptions.each do |s| %>
@@ -14,4 +16,3 @@
 <% end %>
 </tbody>
 </table>
-

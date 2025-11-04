@@ -12,6 +12,8 @@ Rails.application.routes.draw do
       collection do
         post :bulk_assign
         delete :bulk_unassign
+        post :bulk_multi_assign
+        delete :bulk_multi_unassign
       end
     end
   end

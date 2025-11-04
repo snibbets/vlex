@@ -1,16 +1,16 @@
 <h1>Add User to <%= @account.name %></h1>
-<% if flash[:alert] %><p style="color:red"><%= flash[:alert] %></p><% end %>
-<%= form_with model: [@account, @user] do |f| %>
-  <div>
-    <%= f.label :name %><br>
+<% if flash[:alert] %><div class="alert-bar"><%= flash[:alert] %></div><% end %>
+<% if flash[:notice] %><div class="notice-bar"><%= flash[:notice] %></div><% end %>
+<%= form_with model: [@account, @user], html: { class: "form" } do |f| %>
+  <div class="form-group">
+    <%= f.label :name %>
     <%= f.text_field :name %>
   </div>
-  <div>
-    <%= f.label :email %><br>
+  <div class="form-group">
+    <%= f.label :email %>
     <%= f.email_field :email %>
   </div>
-  <div>
-    <%= f.submit "Create" %>
+  <div class="form-actions">
+    <%= f.submit "Create", class: "btn" %>
   </div>
 <% end %>
-

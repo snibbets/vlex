@@ -1,0 +1,7 @@
+<% if flash.present? %>
+  <div class="global-flash" role="alert" aria-live="polite">
+    <% if flash[:notice] %><div class="notice-bar"><%= flash[:notice] %></div><% end %>
+    <% if flash[:alert] %><div class="alert-bar"><%= flash[:alert] %></div><% end %>
+  </div>
+<% end %>
+

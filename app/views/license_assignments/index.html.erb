@@ -6,7 +6,7 @@
 
   <div class="assignment-grid">
     <div class="list-column">
-      <h3 class="list-title">Product Licenses</h3>
+      <h3 class="list-title">Product Licenses (click to multi-select)</h3>
       <ul class="product-list" data-license-assignments-target="products">
         <% @products.each do |p| %>
           <% subscription = @account.subscriptions.find_by(product: p) %>

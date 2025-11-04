@@ -24,22 +24,16 @@ class LicenseAssignmentsController < ApplicationController
   end
 
   def bulk_assign
-    product = Product.find(params[:product_id])
-    user_ids = Array(params[:user_ids]).map(&:to_i)
-    successes = []
-    failures = []
-    user_ids.each do |uid|
-      la = @account.license_assignments.build(user_id: uid, product_id: product.id)
-      if la.save
-        successes << uid
+    service = BulkLicenseAssigner.new(account: @account, product_id: params[:product_id], user_ids: Array(params[:user_ids]))
+    result = service.call
+    if result.success?
+      if result.partial?
+        flash[:alert] = ([("Assigned #{result.assigned.size} license#{result.assigned.size == 1 ? '' : 's'}"), *result.errors]).join(" | ")
       else
-        failures << { user_id: uid, errors: la.errors.full_messages }
+        flash[:notice] = "Assigned #{result.assigned.size} license#{result.assigned.size == 1 ? '' : 's'}"
       end
-    end
-    if failures.empty?
-      flash[:notice] = "Assigned #{successes.size} licenses"
     else
-      flash[:alert] = "Partial success. Failures: #{failures.map { |f| "User #{f[:user_id]}: #{f[:errors].join(', ')}" }.join(' | ')}"
+      flash[:alert] = result.errors.join(" | ")
     end
     redirect_to account_license_assignments_path(@account)
   end
@@ -49,6 +43,29 @@ class LicenseAssignmentsController < ApplicationController
     user_ids = Array(params[:user_ids]).map(&:to_i)
     @account.license_assignments.where(product: product, user_id: user_ids).delete_all
     flash[:notice] = "Unassigned #{user_ids.size} licenses"
+    redirect_to account_license_assignments_path(@account)
+  end
+
+  def bulk_multi_assign
+    service = BulkMultiProductLicenseAssigner.new(account: @account, product_ids: Array(params[:product_ids]), user_ids: Array(params[:user_ids]))
+    result = service.call
+    if result.success?
+      if result.partial?
+        flash[:alert] = (["Assigned #{result.assigned.size} license#{result.assigned.size == 1 ? '' : 's'}", *result.errors]).join(" | ")
+      else
+        flash[:notice] = "Assigned #{result.assigned.size} license#{result.assigned.size == 1 ? '' : 's'}"
+      end
+    else
+      flash[:alert] = result.errors.join(" | ")
+    end
+    redirect_to account_license_assignments_path(@account)
+  end
+
+  def bulk_multi_unassign
+    product_ids = Array(params[:product_ids]).map(&:to_i)
+    user_ids = Array(params[:user_ids]).map(&:to_i)
+    count = @account.license_assignments.where(product_id: product_ids, user_id: user_ids).delete_all
+    flash[:notice] = "Unassigned #{count} license#{count == 1 ? '' : 's'}"
     redirect_to account_license_assignments_path(@account)
   end
 
@@ -62,4 +79,3 @@ class LicenseAssignmentsController < ApplicationController
     params.require(:license_assignment).permit(:user_id, :product_id)
   end
 end
-

@@ -1,6 +1,8 @@
 <h1>Users for <%= @account.name %></h1>
-<p><%= link_to "Add User", new_account_user_path(@account) %></p>
-<table>
+<% if flash[:alert] %><div class="alert-bar"><%= flash[:alert] %></div><% end %>
+<% if flash[:notice] %><div class="notice-bar"><%= flash[:notice] %></div><% end %>
+<p><%= link_to "Add User", new_account_user_path(@account), class: "btn" %></p>
+<table class="table">
 <thead><tr><th>Name</th><th>Email</th></tr></thead>
 <tbody>
 <% @users.each do |u| %>
@@ -8,4 +10,3 @@
 <% end %>
 </tbody>
 </table>
-

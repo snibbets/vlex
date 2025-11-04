@@ -14,9 +14,8 @@ export default class extends Controller {
   toggleProduct(event) {
     const li = event.target.closest(".product-item")
     if (!li) return
-    // single selection
-    this.productsTarget.querySelectorAll(".product-item.selected").forEach(el => el.classList.remove("selected"))
-    li.classList.add("selected")
+    // multi-select: toggle
+    li.classList.toggle("selected")
     this.updateButtons()
   }
 
@@ -27,24 +26,31 @@ export default class extends Controller {
     this.updateButtons()
   }
 
-  selectedProduct() { return this.productsTarget.querySelector(".product-item.selected") }
+  selectedProducts() { return Array.from(this.productsTarget.querySelectorAll(".product-item.selected")) }
+  selectedProduct() { return this.selectedProducts()[0] }
   selectedUserEls() { return Array.from(this.usersTarget.querySelectorAll(".user-item.selected")) }
 
   updateButtons() {
-    const product = this.selectedProduct()
+    const products = this.selectedProducts()
     const users = this.selectedUserEls()
-    const available = this.availableLicenses(product)
-    const need = users.length
-    const over = product && need > available
+    const availablePerProduct = products.map(p => this.availableLicenses(p))
+    const anyOver = products.some(p => users.length > this.availableLicenses(p))
 
-    if (over) {
-      this.showValidation(`You can only assign ${available} user${available === 1 ? '' : 's'} as ${product.querySelector('.name').textContent} only has ${available} license${available === 1 ? '' : 's'} remaining`)
+    if (anyOver) {
+      const msgs = products.filter(p => users.length > this.availableLicenses(p)).map(p => {
+        const avail = this.availableLicenses(p)
+        return `${p.querySelector('.name').textContent}: only ${avail} license${avail === 1 ? '' : 's'} remaining`
+      })
+      this.showValidation(`Cannot assign for: ${msgs.join(' | ')}`)
     } else {
       this.clearValidation()
     }
 
-    this.assignBtnTarget.disabled = !(product && users.length && !over && available > 0)
-    this.unassignBtnTarget.disabled = !(product && users.length)
+    const productsReady = products.length > 0 && !anyOver && users.length > 0 && availablePerProduct.some(av => av > 0)
+    this.assignBtnTarget.disabled = !productsReady
+    this.unassignBtnTarget.disabled = !(products.length && users.length)
+    this.assignBtnTarget.textContent = products.length > 1 ? "Assign Licenses" : "Assign"
+    this.unassignBtnTarget.textContent = products.length > 1 ? "Unassign Licenses" : "Unassign"
   }
 
   availableLicenses(product) {
@@ -66,20 +72,28 @@ export default class extends Controller {
 
   assign(event) {
     event.preventDefault()
-    const product = this.selectedProduct()
+    const products = this.selectedProducts()
     const users = this.selectedUserEls()
-    if (!product || !users.length) return
-    const available = this.availableLicenses(product)
-    if (users.length > available) return
-    this.submitForm("bulk_assign", "POST", product.dataset.productId, users.map(u => u.dataset.userId))
+    if (!products.length || !users.length) return
+    const anyOver = products.some(p => users.length > this.availableLicenses(p))
+    if (anyOver) return
+    if (products.length === 1) {
+      this.submitForm("bulk_assign", "POST", products[0].dataset.productId, users.map(u => u.dataset.userId))
+    } else {
+      this.submitMultiForm("bulk_multi_assign", "POST", products.map(p => p.dataset.productId), users.map(u => u.dataset.userId))
+    }
   }
 
   unassign(event) {
     event.preventDefault()
-    const product = this.selectedProduct()
+    const products = this.selectedProducts()
     const users = this.selectedUserEls()
-    if (!product || !users.length) return
-    this.submitForm("bulk_unassign", "DELETE", product.dataset.productId, users.map(u => u.dataset.userId))
+    if (!products.length || !users.length) return
+    if (products.length === 1) {
+      this.submitForm("bulk_unassign", "DELETE", products[0].dataset.productId, users.map(u => u.dataset.userId))
+    } else {
+      this.submitMultiForm("bulk_multi_unassign", "DELETE", products.map(p => p.dataset.productId), users.map(u => u.dataset.userId))
+    }
   }
 
   submitForm(actionSuffix, method, productId, userIds) {
@@ -94,5 +108,17 @@ export default class extends Controller {
     document.body.appendChild(form)
     form.submit()
   }
-}
 
+  submitMultiForm(actionSuffix, method, productIds, userIds) {
+    const form = document.createElement("form")
+    form.method = "POST"
+    form.action = `${window.location.pathname}/${actionSuffix}`
+    const token = document.querySelector('meta[name="csrf-token"]').content
+    form.innerHTML = `<input type='hidden' name='authenticity_token' value='${token}'>`
+    if (method === "DELETE") form.innerHTML += `<input type='hidden' name='_method' value='delete'>`
+    productIds.forEach(id => form.innerHTML += `<input type='hidden' name='product_ids[]' value='${id}'>`)
+    userIds.forEach(id => form.innerHTML += `<input type='hidden' name='user_ids[]' value='${id}'>`)
+    document.body.appendChild(form)
+    form.submit()
+  }
+}
