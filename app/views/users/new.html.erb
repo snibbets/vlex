@@ -1,6 +1,4 @@
 <h1>Add User to <%= @account.name %></h1>
-<% if flash[:alert] %><div class="alert-bar"><%= flash[:alert] %></div><% end %>
-<% if flash[:notice] %><div class="notice-bar"><%= flash[:notice] %></div><% end %>
 <%= form_with model: [@account, @user], html: { class: "form" } do |f| %>
   <div class="form-group">
     <%= f.label :name %>
