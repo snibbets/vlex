@@ -1,7 +1,5 @@
 <div class="license-assignment-page" data-controller="license-assignments">
   <h2 class="account-heading">Account: <%= @account.name %></h2>
-  <% if flash[:alert] %><div class="alert-bar"><%= flash[:alert] %></div><% end %>
-  <% if flash[:notice] %><div class="notice-bar"><%= flash[:notice] %></div><% end %>
   <div class="alert-bar" data-license-assignments-target="validation" style="display:none"></div>
 
   <div class="assignment-grid">

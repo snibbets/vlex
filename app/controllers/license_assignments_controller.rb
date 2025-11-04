@@ -41,8 +41,9 @@ class LicenseAssignmentsController < ApplicationController
   def bulk_unassign
     product = Product.find(params[:product_id])
     user_ids = Array(params[:user_ids]).map(&:to_i)
-    @account.license_assignments.where(product: product, user_id: user_ids).delete_all
-    flash[:notice] = "Unassigned #{user_ids.size} licenses"
+    scope = @account.license_assignments.where(product: product, user_id: user_ids)
+    count = scope.delete_all
+    flash[:notice] = unassign_message(count)
     redirect_to account_license_assignments_path(@account)
   end
 
@@ -65,7 +66,7 @@ class LicenseAssignmentsController < ApplicationController
     product_ids = Array(params[:product_ids]).map(&:to_i)
     user_ids = Array(params[:user_ids]).map(&:to_i)
     count = @account.license_assignments.where(product_id: product_ids, user_id: user_ids).delete_all
-    flash[:notice] = "Unassigned #{count} license#{count == 1 ? '' : 's'}"
+    flash[:notice] = unassign_message(count)
     redirect_to account_license_assignments_path(@account)
   end
 
@@ -77,5 +78,10 @@ class LicenseAssignmentsController < ApplicationController
 
   def license_assignment_params
     params.require(:license_assignment).permit(:user_id, :product_id)
+  end
+
+  def unassign_message(count)
+    return "No licenses were unassigned" if count.zero?
+    "Unassigned #{count} license#{count == 1 ? '' : 's'}"
   end
 end
