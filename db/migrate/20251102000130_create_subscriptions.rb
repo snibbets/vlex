@@ -8,7 +8,6 @@ class CreateSubscriptions < ActiveRecord::Migration[8.1]
       t.datetime :expires_at, null: false
       t.timestamps
     end
-    add_index :subscriptions, [:account_id, :product_id], unique: true
+    add_index :subscriptions, [ :account_id, :product_id ], unique: true
   end
 end
-

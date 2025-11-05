@@ -13,7 +13,7 @@ class LicenseAssignmentsFlashTest < ActionDispatch::IntegrationTest
     follow_redirect!
     assert_response :success
     # Count notice-bar occurrences (should be exactly 1)
-    count = @response.body.scan('notice-bar').size
+    count = @response.body.scan("notice-bar").size
     assert_equal 1, count, "Expected 1 notice-bar, found #{count}"
   end
 
@@ -24,7 +24,7 @@ class LicenseAssignmentsFlashTest < ActionDispatch::IntegrationTest
     post account_license_assignments_path(@account), params: { license_assignment: { user_id: @user.id, product_id: @product.id } }
     follow_redirect!
     assert_response :success
-    alert_count = @response.body.scan('alert-bar').size
+    alert_count = @response.body.scan("alert-bar").size
     # validation bar uses alert-bar class; allow 2 if validation bar also shown; ensure not more than 2
     assert alert_count <= 2, "Expected at most 2 alert-bar (flash + validation), found #{alert_count}"
   end

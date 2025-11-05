@@ -26,4 +26,3 @@ class ProductsController < ApplicationController
     params.require(:product).permit(:name, :description)
   end
 end
-

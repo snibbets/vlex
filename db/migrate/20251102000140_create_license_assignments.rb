@@ -6,7 +6,6 @@ class CreateLicenseAssignments < ActiveRecord::Migration[8.1]
       t.references :product, null: false, foreign_key: true
       t.timestamps
     end
-    add_index :license_assignments, [:account_id, :user_id, :product_id], unique: true, name: "idx_unique_license_assignment"
+    add_index :license_assignments, [ :account_id, :user_id, :product_id ], unique: true, name: "idx_unique_license_assignment"
   end
 end
-

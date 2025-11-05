@@ -15,4 +15,3 @@ class Subscription < ApplicationRecord
     number_of_licenses - account.license_assignments.where(product: product).count
   end
 end
-

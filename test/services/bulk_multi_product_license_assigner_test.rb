@@ -14,7 +14,7 @@ class BulkMultiProductLicenseAssignerTest < ActiveSupport::TestCase
   end
 
   test "assigns across multiple products with capacity limits and reports errors" do
-    service = BulkMultiProductLicenseAssigner.new(account: @account, product_ids: [@p1.id, @p2.id, @p3.id], user_ids: [@u1.id, @u2.id])
+    service = BulkMultiProductLicenseAssigner.new(account: @account, product_ids: [ @p1.id, @p2.id, @p3.id ], user_ids: [ @u1.id, @u2.id ])
     result = service.call
     assert result.success?
     # Expected assignments: p1 gets 2 (u1,u2), p2 gets 1 (u1) capacity reached, p3 none (no subscription)
@@ -25,4 +25,3 @@ class BulkMultiProductLicenseAssignerTest < ActiveSupport::TestCase
     assert result.errors.any? { |e| e.include?("Capacity limit reached") }
   end
 end
-

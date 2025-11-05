@@ -28,7 +28,7 @@ class LicenseAssignmentsController < ApplicationController
     result = service.call
     if result.success?
       if result.partial?
-        flash[:alert] = ([("Assigned #{result.assigned.size} license#{result.assigned.size == 1 ? '' : 's'}"), *result.errors]).join(" | ")
+        flash[:alert] = ([ ("Assigned #{result.assigned.size} license#{result.assigned.size == 1 ? '' : 's'}"), *result.errors ]).join(" | ")
       else
         flash[:notice] = "Assigned #{result.assigned.size} license#{result.assigned.size == 1 ? '' : 's'}"
       end
@@ -52,7 +52,7 @@ class LicenseAssignmentsController < ApplicationController
     result = service.call
     if result.success?
       if result.partial?
-        flash[:alert] = (["Assigned #{result.assigned.size} license#{result.assigned.size == 1 ? '' : 's'}", *result.errors]).join(" | ")
+        flash[:alert] = ([ "Assigned #{result.assigned.size} license#{result.assigned.size == 1 ? '' : 's'}", *result.errors ]).join(" | ")
       else
         flash[:notice] = "Assigned #{result.assigned.size} license#{result.assigned.size == 1 ? '' : 's'}"
       end

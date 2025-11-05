@@ -11,4 +11,3 @@ class SubscriptionAvailabilityTest < ActiveSupport::TestCase
     assert_equal 1, sub.available_licenses
   end
 end
-

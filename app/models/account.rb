@@ -12,4 +12,3 @@ class Account < ApplicationRecord
     { available: subscription.number_of_licenses - used, used: used, total: subscription.number_of_licenses }
   end
 end
-

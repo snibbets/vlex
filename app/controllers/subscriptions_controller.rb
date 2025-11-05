@@ -32,4 +32,3 @@ class SubscriptionsController < ApplicationController
     params.require(:subscription).permit(:product_id, :number_of_licenses, :issued_at, :expires_at)
   end
 end
-

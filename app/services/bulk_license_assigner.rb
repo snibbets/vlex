@@ -15,11 +15,11 @@ class BulkLicenseAssigner
     assigned = []
     subscription = @account.subscriptions.find_by(product: @product)
     unless subscription
-      return Result.new([], ["No subscription for this product on the account"], @user_ids.size)
+      return Result.new([], [ "No subscription for this product on the account" ], @user_ids.size)
     end
     remaining = subscription.available_licenses
     if remaining <= 0
-      return Result.new([], ["No available licenses for this product"], @user_ids.size)
+      return Result.new([], [ "No available licenses for this product" ], @user_ids.size)
     end
 
     users = User.where(id: @user_ids, account_id: @account.id)

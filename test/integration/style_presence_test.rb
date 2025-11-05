@@ -5,7 +5,7 @@ class StylePresenceTest < ActionDispatch::IntegrationTest
     get root_path
     assert_response :success
     assert_includes @response.body, 'class="app-shell"'
-    assert_includes @response.body, 'global-header'
-    assert_includes @response.body, 'vLex License Manager'
+    assert_includes @response.body, "global-header"
+    assert_includes @response.body, "vLex License Manager"
   end
 end

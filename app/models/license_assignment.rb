@@ -3,7 +3,7 @@ class LicenseAssignment < ApplicationRecord
   belongs_to :user
   belongs_to :product
 
-  validates :user_id, uniqueness: { scope: [:account_id, :product_id], message: "already has a license for this product" }
+  validates :user_id, uniqueness: { scope: [ :account_id, :product_id ], message: "already has a license for this product" }
   validate :subscription_exists_for_account_product
   validate :license_available
   validate :user_belongs_to_account
@@ -28,4 +28,3 @@ class LicenseAssignment < ApplicationRecord
     errors.add(:user_id, "must belong to account") unless user.account_id == account_id
   end
 end
-

@@ -16,4 +16,3 @@ class LicenseAssignmentTest < ActiveSupport::TestCase
     assert_includes la2.errors.full_messages, "No available licenses for this product"
   end
 end
-

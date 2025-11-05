@@ -9,4 +9,3 @@ class UserTest < ActiveSupport::TestCase
     assert_includes u2.errors[:email], "has already been taken"
   end
 end
-

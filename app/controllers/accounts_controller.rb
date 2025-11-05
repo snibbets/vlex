@@ -28,4 +28,3 @@ class AccountsController < ApplicationController
     params.require(:account).permit(:name)
   end
 end
-

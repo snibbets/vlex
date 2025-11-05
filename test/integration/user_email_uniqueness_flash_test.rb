@@ -10,6 +10,6 @@ class UserEmailUniquenessFlashTest < ActionDispatch::IntegrationTest
     post account_users_path(@account), params: { user: { name: "Other", email: "jane@example.com" } }
     assert_response :unprocessable_entity
     assert_includes @response.body, 'class="alert-bar"'
-    assert_includes @response.body, 'Email has already been taken'
+    assert_includes @response.body, "Email has already been taken"
   end
 end
