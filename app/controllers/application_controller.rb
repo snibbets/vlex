@@ -5,7 +5,7 @@ class ApplicationController < ActionController::Base
   # Changes to the importmap will invalidate the etag for HTML responses
   stale_when_importmap_changes
 
-  layout "application2"
+  # Removed layout override; default application layout will be used.
 
   # Remove temporary shell injection; layout handles branding and flash.
 end
