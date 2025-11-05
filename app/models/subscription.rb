@@ -4,6 +4,7 @@ class Subscription < ApplicationRecord
 
   validates :number_of_licenses, numericality: { only_integer: true, greater_than: 0 }
   validates :issued_at, :expires_at, presence: true
+  validates :product_id, uniqueness: { scope: :account_id, message: "is already subscribed for this account" }
   validate :expiration_after_issue
 
   def expiration_after_issue

@@ -8,4 +8,6 @@ class ApplicationController < ActionController::Base
   # Removed layout override; default application layout will be used.
 
   # Remove temporary shell injection; layout handles branding and flash.
+
+  private
 end

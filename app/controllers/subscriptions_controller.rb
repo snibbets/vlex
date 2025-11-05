@@ -8,7 +8,7 @@ class SubscriptionsController < ApplicationController
 
   def new
     @subscription = @account.subscriptions.build(issued_at: Time.current, expires_at: 1.year.from_now)
-    @products = Product.all.order(:name)
+    @products = Product.where.not(id: @account.subscriptions.select(:product_id)).order(:name)
   end
 
   def create
@@ -16,10 +16,14 @@ class SubscriptionsController < ApplicationController
     if @subscription.save
       redirect_to account_subscriptions_path(@account), notice: "Subscription added"
     else
-      @products = Product.all.order(:name)
+      @products = Product.where.not(id: @account.subscriptions.select(:product_id)).order(:name)
       flash.now[:alert] = @subscription.errors.full_messages.to_sentence
       render :new, status: :unprocessable_entity
     end
+  rescue ActiveRecord::RecordNotUnique
+    @products = Product.where.not(id: @account.subscriptions.select(:product_id)).order(:name)
+    flash.now[:alert] = "Product is already subscribed for this account"
+    render :new, status: :unprocessable_entity
   end
 
   private
